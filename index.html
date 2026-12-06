@@ -2,133 +2,204 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#a90020">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#b00020">
 <title>SÁDICO RP HOSTING</title>
 <style>
-:root{--red:#e5092d;--red2:#a90020;--bg:#09090c;--panel:#15151b;--line:#292932;--muted:#a5a5b1;--green:#22c55e}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#f7f7fa;font-family:Arial,Helvetica,sans-serif}
-header{background:#111116;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.top{max-width:1100px;margin:auto;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-weight:900;letter-spacing:1px;font-size:19px}.brand b{color:var(--red)}
-.tag{font-size:11px;color:#ffb5c1;border:1px solid #702033;border-radius:30px;padding:6px 9px}
-main{max-width:1100px;margin:auto;padding:22px 16px 50px}
-.hero{background:linear-gradient(120deg,#40000f,#171116 70%);border:1px solid #612034;border-radius:16px;padding:24px;margin-bottom:18px}
-.hero h1{margin:0 0 8px;font-size:clamp(24px,5vw,36px)}.hero h1 span{color:#ff3555}
-.hero p{margin:0;color:#d2c5ca;line-height:1.5}
-.notice{margin-top:15px;padding:11px 13px;border-radius:9px;background:#2b1b0c;border:1px solid #79501d;color:#ffd99a;font-size:13px;line-height:1.45}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
-.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px}
-.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:8px}
-h2{font-size:17px;margin:0 0 14px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
-.server-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.pill{font-size:11px;border-radius:20px;padding:6px 9px;background:#34232a;color:#ffc0cb}
-.pill.on{background:#12301f;color:#9af0b6}
-.server-info{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}
-.info{background:#101015;border:1px solid #272730;border-radius:9px;padding:11px}
-.info small{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.info b{font-size:14px;overflow-wrap:anywhere}
-.actions{display:flex;flex-wrap:wrap;gap:8px}
-button{border:0;border-radius:8px;padding:11px 14px;background:var(--red);color:white;font-weight:700;cursor:pointer}
-button:hover{filter:brightness(1.12)}button:disabled{opacity:.4;cursor:not-allowed}
-.secondary{background:#30303a}.danger{background:#701629}
-input{width:100%;background:#0e0e13;border:1px solid #363640;color:white;border-radius:8px;padding:12px;margin:6px 0 12px;outline:none}
-input:focus{border-color:var(--red)}
-label{font-size:12px;color:#d7d7df}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.console{height:170px;overflow:auto;background:#050507;border:1px solid #282832;border-radius:9px;padding:12px;color:#9af0b6;font:12px/1.7 monospace;white-space:pre-wrap}
-.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed #3a3a44;border-radius:10px}
-.server-card{background:#101015;border:1px solid #30303a;border-radius:11px;padding:14px;margin-top:10px}
-footer{text-align:center;color:#777;font-size:12px;padding:20px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}}
-@media(max-width:430px){.formgrid{grid-template-columns:1fr}.top{padding:13px}.brand{font-size:16px}}
+body{margin:0;background:#08080b;color:#fff;font-family:Arial,sans-serif}
+header{background:#111;border-bottom:2px solid #c00028;padding:17px}
+nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-weight:900;font-size:20px}.logo span,h1 span{color:#f21d42}
+button{background:#d0002b;color:white;border:0;padding:12px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
+button:hover{filter:brightness(1.2)}
+.secondary{background:#303039}.danger{background:#79152a}
+main{max-width:1100px;margin:auto;padding:20px 14px}
+.hero{padding:25px;background:linear-gradient(120deg,#500014,#171116);border:1px solid #802039;border-radius:15px}
+.hero p,.muted{color:#bbb;line-height:1.5}
+.notice{background:#30220e;border:1px solid #80551b;color:#ffe0a0;padding:12px;border-radius:9px;font-size:13px;line-height:1.5;margin-top:15px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:15px 0}
+.stat,.panel{background:#15151b;border:1px solid #303039;border-radius:12px;padding:16px}
+.stat small{color:#aaa}.stat strong{display:block;font-size:25px;margin-top:8px}
+.layout{display:grid;gap:14px}
+h2{font-size:18px;margin-top:0}
+label{font-size:13px;color:#ddd}
+input,select{display:block;width:100%;padding:12px;margin:7px 0 13px;background:#09090d;color:white;border:1px solid #444;border-radius:8px}
+.server{background:#0e0e13;border:1px solid #383840;border-radius:10px;padding:14px;margin-top:12px}
+.serverhead{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.status{font-size:11px;color:#ff9cac;background:#401522;padding:7px;border-radius:20px}
+.active{color:#9af0b6;background:#12301f}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0}
+.detail{background:#191920;padding:10px;border-radius:8px;overflow-wrap:anywhere}
+.detail small{display:block;color:#aaa;margin-bottom:5px}
+.actions{display:flex;flex-wrap:wrap;gap:7px}
+.empty{padding:20px;text-align:center;color:#aaa;border:1px dashed #444;border-radius:9px}
+.console{background:#050507;color:#9af0b6;border:1px solid #333;border-radius:8px;padding:12px;height:150px;overflow:auto;font:12px/1.6 monospace;white-space:pre-wrap}
+footer{text-align:center;color:#777;padding:25px;font-size:12px}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}.layout{grid-template-columns:1.2fr .8fr}}
 </style>
 </head>
 <body>
-<header><div class="top"><div class="brand">SÁDICO <b>RP HOSTING</b></div><span class="tag">PANEL DE CONTROL</span></div></header>
+<header>
+<nav>
+<div class="logo">SÁDICO <span>RP HOSTING</span></div>
+<button onclick="document.getElementById('crear').scrollIntoView({behavior:'smooth'})">PANEL DE CONTROL</button>
+</nav>
+</header>
+
 <main>
 <section class="hero">
-  <h1>BIENVENIDO A <span>SÁDICO RP</span></h1>
-  <p>Administra tus proyectos SA-MP desde un solo panel.</p>
-  <div class="notice"><b>Modo inicial:</b> este panel funciona en tu navegador y guarda la lista de servidores en este dispositivo. Los controles de encendido/apagado son demostrativos; para ejecutar servidores SA-MP reales hace falta conectar un VPS y un backend seguro.</div>
+<h1>BIENVENIDO A <span>SÁDICO RP</span></h1>
+<p>Tu espacio para organizar y administrar configuraciones de servidores SA-MP.</p>
+<div class="notice"><b>IMPORTANTE:</b> Esta es una versión de demostración. Guarda configuraciones en este navegador, pero todavía no ejecuta servidores SA-MP reales. Para eso se necesita un servidor VPS y un sistema backend conectado.</div>
 </section>
 
-<div class="grid">
-  <div class="stat"><small>Servidores creados</small><strong id="total">0</strong></div>
-  <div class="stat"><small>En ejecución (demo)</small><strong id="running">0</strong></div>
-  <div class="stat"><small>Jugadores</small><strong>—</strong></div>
-  <div class="stat"><small>Uso de RAM</small><strong>—</strong></div>
-</div>
+<section class="stats">
+<div class="stat"><small>Servidores creados</small><strong id="total">0</strong></div>
+<div class="stat"><small>Activos (demo)</small><strong id="activos">0</strong></div>
+<div class="stat"><small>Jugadores online</small><strong>—</strong></div>
+<div class="stat"><small>Memoria RAM</small><strong>—</strong></div>
+</section>
 
 <div class="layout">
 <section class="panel">
-  <h2>Mis servidores</h2>
-  <p class="muted">Crea y organiza tus configuraciones de servidor.</p>
-  <div id="servers"><div class="empty">Todavía no has creado servidores.</div></div>
+<h2>Mis servidores</h2>
+<p class="muted">Aquí aparecerán las configuraciones que crees.</p>
+<div id="servidores"><div class="empty">No tienes servidores creados todavía.</div></div>
 </section>
 
 <section>
-<section class="panel">
-  <h2>Crear servidor</h2>
-  <form id="createForm">
-    <label for="serverName">Nombre del servidor</label>
-    <input id="serverName" maxlength="32" placeholder="Ej. SÁDICO RP" required>
-    <div class="formgrid">
-      <div><label for="port">Puerto</label><input id="port" type="number" min="1024" max="65535" value="7777" required></div>
-      <div><label for="mode">Modo de juego</label><input id="mode" maxlength="24" placeholder="Roleplay"></div>
-    </div>
-    <button type="submit">+ CREAR SERVIDOR</button>
-  </form>
-</section>
-<section class="panel" style="margin-top:14px">
-  <h2>Actividad del panel</h2>
-  <div class="console" id="console">[SÁDICO] Panel iniciado correctamente.
+<div class="panel" id="crear">
+<h2>＋ Crear servidor</h2>
+<form id="formulario">
+<label>Nombre del servidor</label>
+<input id="nombre" maxlength="32" placeholder="Ej. ONE RED RP" required>
+<label>Puerto</label>
+<input id="puerto" type="number" min="1024" max="65535" value="7777" required>
+<label>Modo de juego</label>
+<select id="modo">
+<option>Roleplay</option>
+<option>Freeroam</option>
+<option>Deathmatch</option>
+<option>Drift</option>
+<option>Otro</option>
+</select>
+<button type="submit">CREAR SERVIDOR</button>
+</form>
+</div>
+
+<div class="panel" style="margin-top:14px">
+<h2>Consola de actividad</h2>
+<div class="console" id="consola">[SÁDICO] Panel iniciado.
 [SÁDICO] Esperando acciones...</div>
-  <div class="actions" style="margin-top:10px"><button class="secondary" onclick="clearLog()">Limpiar consola</button></div>
-</section>
+<button class="secondary" style="margin-top:10px" onclick="limpiar()">LIMPIAR CONSOLA</button>
+</div>
 </section>
 </div>
-<footer>© 2026 SÁDICO RP HOSTING · Panel inicial</footer>
 </main>
+
+<footer>© 2026 SÁDICO RP HOSTING · Panel de administración</footer>
+
 <script>
-const KEY='sadico_rp_hosting_servers_v1';
-let servers=[];
-try{servers=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(servers))servers=[]}catch(e){servers=[]}
-const $=id=>document.getElementById(id);
-function save(){localStorage.setItem(KEY,JSON.stringify(servers));render()}
-function log(message){const c=$('console');c.textContent+='\\n['+new Date().toLocaleTimeString()+'] '+message;c.scrollTop=c.scrollHeight}
-function clearLog(){$('console').textContent='[SÁDICO] Consola limpiada.'}
-function render(){
- $('total').textContent=servers.length;
- $('running').textContent=servers.filter(s=>s.running).length;
- const root=$('servers');
- if(!servers.length){root.innerHTML='<div class="empty">Todavía no has creado servidores.</div>';return}
- root.innerHTML=servers.map(s=>`
- <article class="server-card">
-  <div class="server-head"><b>${escapeHTML(s.name)}</b><span class="pill ${s.running?'on':''}">${s.running?'● ACTIVO (DEMO)':'● DETENIDO'}</span></div>
-  <div class="server-info">
-   <div class="info"><small>Puerto configurado</small><b>${s.port}</b></div>
-   <div class="info"><small>Modo</small><b>${escapeHTML(s.mode||'No indicado')}</b></div>
-  </div>
-  <div class="actions">
-   <button ${s.running?'disabled':''} onclick="toggleServer('${s.id}',true)">ENCENDER</button>
-   <button class="secondary" ${!s.running?'disabled':''} onclick="toggleServer('${s.id}',false)">APAGAR</button>
-   <button class="danger" onclick="removeServer('${s.id}')">ELIMINAR</button>
-  </div>
- </article>`).join('');
+const CLAVE='sadico_hosting_servidores';
+let servidores=[];
+try{servidores=JSON.parse(localStorage.getItem(CLAVE)||'[]');if(!Array.isArray(servidores))servidores=[]}catch(e){servidores=[]}
+
+const porId=id=>document.getElementById(id);
+
+function guardar(){
+localStorage.setItem(CLAVE,JSON.stringify(servidores));
+mostrar();
 }
-function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('createForm').addEventListener('submit',e=>{
- e.preventDefault();
- const name=$('serverName').value.trim(),port=Number($('port').value),mode=$('mode').value.trim();
- if(!name||!Number.isInteger(port)||port<1024||port>65535){log('Revisa el nombre y el puerto.');return}
- if(servers.some(s=>s.port===port)){log('Ese puerto ya está registrado en este panel.');return}
- servers.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name,port,mode,running:false});
- save();e.target.reset();$('port').value='7777';log('Configuración creada para '+name+'. Aún no es un servidor online real.');
+
+function registrar(texto){
+const caja=porId('consola');
+caja.textContent+='\n['+new Date().toLocaleTimeString()+'] '+texto;
+caja.scrollTop=caja.scrollHeight;
+}
+
+function limpiar(){
+porId('consola').textContent='[SÁDICO] Consola limpiada.';
+}
+
+function seguro(texto){
+return String(texto).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function mostrar(){
+porId('total').textContent=servidores.length;
+porId('activos').textContent=servidores.filter(s=>s.activo).length;
+
+if(!servidores.length){
+porId('servidores').innerHTML='<div class="empty">No tienes servidores creados todavía.</div>';
+return;
+}
+
+porId('servidores').innerHTML=servidores.map(s=>`
+<div class="server">
+<div class="serverhead">
+<b>${seguro(s.nombre)}</b>
+<span class="status ${s.activo?'active':''}">${s.activo?'ACTIVO (DEMO)':'DETENIDO'}</span>
+</div>
+<div class="details">
+<div class="detail"><small>Puerto</small><b>${s.puerto}</b></div>
+<div class="detail"><small>Modo</small><b>${seguro(s.modo)}</b></div>
+</div>
+<div class="actions">
+<button ${s.activo?'disabled':''} onclick="cambiar('${s.id}',true)">ENCENDER</button>
+<button class="secondary" ${!s.activo?'disabled':''} onclick="cambiar('${s.id}',false)">APAGAR</button>
+<button class="danger" onclick="eliminar('${s.id}')">ELIMINAR</button>
+</div>
+</div>`).join('');
+}
+
+porId('formulario').addEventListener('submit',e=>{
+e.preventDefault();
+const nombre=porId('nombre').value.trim();
+const puerto=Number(porId('puerto').value);
+const modo=porId('modo').value;
+
+if(!nombre||!Number.isInteger(puerto)||puerto<1024||puerto>65535){
+registrar('Revisa el nombre y el puerto.');
+return;
+}
+if(servidores.some(s=>s.puerto===puerto)){
+registrar('Ese puerto ya está registrado.');
+return;
+}
+
+servidores.push({
+id:Date.now().toString(),
+nombre:nombre,
+puerto:puerto,
+modo:modo,
+activo:false
 });
-function toggleServer(id,state){const s=servers.find(x=>x.id===id);if(!s)return;s.running=state;save();log((state?'Inicio':'Apagado')+' de '+s.name+' registrado en modo demostración.');}
-function removeServer(id){const s=servers.find(x=>x.id===id);if(!s)return;if(!confirm('¿Eliminar '+s.name+' de este panel?'))return;servers=servers.filter(x=>x.id!==id);save();log('Configuración eliminada: '+s.name);}
-render();
+
+guardar();
+e.target.reset();
+porId('puerto').value=7777;
+registrar('Configuración creada: '+nombre+'.');
+});
+
+function cambiar(id,estado){
+const servidor=servidores.find(s=>s.id===id);
+if(!servidor)return;
+servidor.activo=estado;
+guardar();
+registrar((estado?'Encendido':'Apagado')+' de '+servidor.nombre+' (demostración).');
+}
+
+function eliminar(id){
+const servidor=servidores.find(s=>s.id===id);
+if(!servidor)return;
+if(!confirm('¿Eliminar '+servidor.nombre+'?'))return;
+servidores=servidores.filter(s=>s.id!==id);
+guardar();
+registrar('Configuración eliminada.');
+}
+
+mostrar();
 </script>
 </body>
 </html>
